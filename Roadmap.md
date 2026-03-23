@@ -38,9 +38,16 @@ BOUNDLY is in **active development** (currently `v0.5.4-alpha`). Our goal is to 
 - [ ] **Morph Maps Migration**: Command to update DB types if class-to-alias mapping changes.
 
 ### 📜 v0.7.0 (Governance & Events)
-- [ ] **Real-time Hooks**: Event broadcasting support for real-time applications (using Laravel Echo).
-- [ ] **Event Sourcing Hooks**: First-class support for Domain Events audit log.
+- [x] **Real-time Hooks**: Event broadcasting support for real-time applications (using Laravel Echo/Reverb).
+- [ ] **Event Sourcing Hooks**: First-class support for Domain Events configuration and audit log.
 - [ ] **Audit Trail Dashboard**: UI to view `auditable` changes.
+
+### 🔌 v0.8.0 (Integrations & Pure Adapters)
+- [ ] **Email Integration**: Pure `ShouldSendEmail` contract and transactional email adapter documentation.
+- [ ] **Payment Gateways**: Stripe/PayPal SDK isolation (returning `PaymentSucceeded` Domain Events).
+- [ ] **Cloud Storage**: AWS S3/Cloudflare R2 adapter via `CloudStorageInterface` for clean uploads.
+- [ ] **Background Jobs Engine**: Heavy-duty Queues and Cron orchestration from Domain Actions.
+- [ ] **OAuth / SSO (Socialite)**: External authentication cleanly coupled with the BOUNDLY user creation engine.
 
 ### 📦 v1.0.0 (Production Release)
 - **Packagist Support**: `composer create-project epolabs/boundly`.
