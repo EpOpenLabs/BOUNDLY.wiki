@@ -4,24 +4,48 @@ BOUNDLY is in **active development** (currently `v0.1.0-alpha`). Our goal is to 
 
 ---
 
+## ✅ Shipped in Current Version (v0.1.x)
+
+These features are **live** in the current codebase:
+
+| Feature | Description |
+|---------|-------------|
+| `#[Entity]` + Auto CRUD | Define an entity → get a full REST API instantly |
+| `#[Column]` + Auto Migrate | `core:migrate` translates attributes to DDL |
+| `#[Auditable]` / `#[SoftDelete]` / `#[TenantAware]` | Enterprise behavioral traits |
+| `#[Action]` + ActionDispatcher | Override any CRUD route with custom business logic |
+| `#[Authorize]` + ResourceAuthorize | Role-based access control from a single attribute |
+| Auto Validation & Sanitization | Payloads validated against entity metadata automatically |
+| Nested Eager Loading | `?include=posts.comments.author` with dot-notation |
+| Cursor Pagination | Efficient `?cursor=<id>` pagination for large datasets |
+| Advanced Filters | `_not`, `_in`, `_null`, OR groups (`?or[]=`) |
+| `core:cache` | Static metadata cache for zero-overhead production boot |
+| `core:docs` | Auto-generated OpenAPI 3.0 (Swagger) specification |
+| `core:migrate --dry-run` | Preview schema changes before applying |
+| Migration History | `boundly_migrations` table for idempotent, tracked runs |
+
+---
+
 ## 📅 Planned Features
 
-### 🧪 v0.2.0-alpha (Automated Testing)
-- **Trait Tests**: Automated PHPUnit test case generator for entities.
-- **Action Tests**: Request validation and response testing decorators.
+### 🧪 v0.2.0 (Automated Testing)
+- **Entity Test Generator**: `core:make:test` generates PHPUnit base tests for each entity.
+- **Action Test Stubs**: Pre-built request/response assertions for custom Actions.
 
-### 🧬 v0.3.0-beta (Relationships & Deep Sync)
-- **`#[BelongsTo]`, `#[HasMany]` Attributes**: Full foreign key mapping and automated migration for relationships.
+### 🔗 v0.3.0 (Deep Relationships)
 - **`#[ManyToMany]` Support**: Automatic creation of pivot tables from attributes.
+- **Polymorphic Relations**: `#[MorphTo]` / `#[MorphMany]` attribute support.
 
-### 🛡️ v0.4.0-beta (Governance & Auth)
-- **`#[Authenticated]` Attribute**: One-line role-based access control (RBAC).
-- **`#[Policy]` Integration**: Automatic mapping of Domain policies to API actions.
+### 📜 v0.4.0 (Governance)
+- **`#[Policy]` Integration**: Automatic mapping of Domain policies to API authorization.
+- **Field-Level Permissions**: Restrict which columns are visible per role.
+- **Event Sourcing Hooks**: First-class support for Domain Events audit log.
 
 ### 📦 v1.0.0 (Production Release)
 - **Packagist Support**: `composer create-project epolabs/boundly`.
 - **Full Wiki & Documentation**.
 - **Performance Benchmarks** vs core Laravel.
+- **PostgreSQL / SQLite full feature parity**.
 
 ---
 

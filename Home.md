@@ -9,23 +9,23 @@
 ### 🚀 Getting Started
 - [[Installation]]: How to get BOUNDLY up and running.
 - [[Architecture]]: Understanding the Pure DDD folder structure.
-- [[CLI-Commands]]: Reference for `core:watch` and `core:migrate`.
+- [[CLI-Commands]]: Reference for `core:watch`, `core:migrate`, `core:cache`, and `core:docs`.
 
 ### 🧬 Core Concepts
 - [[Entity-Definition]]: Defining your domain entities with attributes.
 - [[Action-Definition]]: Declaring API endpoints on your use cases.
-- [[Behavioral-Traits]]: Using `#[Auditable]`, `#[SoftDelete]`, and `#[TenantAware]`.
+- [[Behavioral-Traits]]: Using `#[Auditable]`, `#[SoftDelete]`, `#[TenantAware]`, and `#[Authorize]`.
 
 ### 🔎 Advanced Usage
-- [[Query-Engine]]: Filtering, eager loading, and pagination via URL.
-- [[Configuration]]: Customizing `boundly.php`.
+- [[Query-Engine]]: Filtering, eager loading, cursor pagination, and OR groups via URL.
+- [[Configuration]]: Customizing `boundly.php` (cache, auth guard, pagination limits).
 - [[Internationalization]]: Working with English and Spanish locales.
 
 ---
 
 ## 🤝 Community & Support
 - [[Contributing]]: How to help grow the project.
-- [[Roadmap]]: What’s coming next for BOUNDLY.
+- [[Roadmap]]: What's coming next for BOUNDLY.
 - [GitHub Repository](https://github.com/EpOpenLabs/BOUNDLY)
 
 ---

@@ -1,6 +1,6 @@
 # 🚀 CLI Commands: The BOUNDLY Engine
 
-BOUNDLY is driven by two main CLI commands designed to make your development process seamless and automated.
+BOUNDLY is driven by Artisan CLI commands that cover the full lifecycle of development and production.
 
 ---
 
@@ -13,9 +13,9 @@ Starts the development server and automatically synchronizes the database on ent
 - `{--port=8000}` - Set the port for the development server.
 
 ### What it does:
-1. **Initial Sync** - Scans `Domain/` and `Application/` immediately on startup.
-2. **Auto DB Sync** - Monitors for file changes. If you modify an `#[Entity]`, `core:migrate` is called automatically.
-3. **Rest Server** - Launches the API at `http://127.0.0.1:8000`.
+1. **Initial Sync** — Scans `Domain/` and `Application/` immediately on startup.
+2. **Auto DB Sync** — Monitors for file changes. If you modify an `#[Entity]`, `core:migrate` is called automatically.
+3. **Rest Server** — Launches the API at `http://127.0.0.1:8000`.
 
 ```bash
 php artisan core:watch --lang=es
@@ -25,27 +25,66 @@ php artisan core:watch --lang=es
 
 ## 🪄 `core:migrate`
 
-The magic evolution engine. It scans your entities and translates attributes into SQL DDL commands. **Zero migration files needed.**
+The safe schema evolution engine. Scans your entities and translates attributes into SQL DDL commands. **Zero migration files needed.**
 
 ### Parameters:
-- `{--lang=en}` - Set the CLI output language (`en` or `es`).
-- `{--force}` - Apply changes immediately to the database.
-- `{--dry-run}` - Preview the SQL commands without applying them.
+- `{--lang=en}` — Set the CLI output language.
+- `{--dry-run}` — **Preview** what would change without touching the database.
 
 ### What it does:
-1. **Introspection** - Reads the current database metadata (columns, types, indexes).
-2. **Diffing** - Compares your `#[Entity]` and `#[Column]` attributes against the DB metadata.
-3. **Execution** - Generates and runs `ALTER TABLE` or `CREATE TABLE` commands.
+1. **Fingerprinting** — Hashes each entity's schema. If unchanged, it is skipped entirely (idempotent).
+2. **History Tracking** — Records every applied change in the `boundly_migrations` table.
+3. **Non-Destructive** — Never drops columns or tables automatically. Human approval required for destructive ops.
+4. **Smart Evolution** — Adds new columns, audit fields, soft-delete columns, and FK columns as needed.
 
 ```bash
-php artisan core:migrate --force
+# Preview changes without applying them
+php artisan core:migrate --dry-run
+
+# Apply changes
+php artisan core:migrate
 ```
 
 ---
 
-## ⚙️ `core:clean` (Planned)
+## ⚡ `core:cache`
 
-Clears the framework cache and the basement `storage/` contents to reset the engine state.
+Caches the entire entity/action metadata registry into a static PHP file (`bootstrap/cache/boundly.php`). **Required before deploying to production.**
+
+### Parameters:
+- `{--clear}` — Deletes the cache file (run after Domain/Application changes in development).
+
+### How it works:
+- In **production** (when the cache file exists), the framework reads from a fast `require` call — no filesystem scanning, no reflection.
+- In **local/development** (cache disabled via `BOUNDLY_DISABLE_CACHE=true`), the engine scans and reflects on every request.
+
+```bash
+# Build cache (before deploy)
+php artisan core:cache
+
+# Clear cache (during development)
+php artisan core:cache --clear
+```
+
+---
+
+## 📄 `core:docs`
+
+Auto-generates a full **OpenAPI 3.0 (Swagger)** specification from your Entity metadata. Zero documentation effort.
+
+### Parameters:
+- `{--format=json}` — Output format (`json` or `yaml`).
+- `{--out=}` — Custom output file path (default: `storage/app/openapi.json`).
+
+### What gets generated:
+- All CRUD paths (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) per resource.
+- Full JSON Schema per entity (types, max lengths, nullable, required).
+- Pagination metadata structure.
+
+```bash
+php artisan core:docs
+# → Open storage/app/openapi.json in https://editor.swagger.io
+```
 
 ---
 
@@ -56,7 +95,25 @@ Clears the framework cache and the basement `storage/` contents to reset the eng
 | `--lang=en` | English (Default) |
 | `--lang=es` | Spanish |
 
-You can also set the permanent language in `config/boundly.php`.
+You can also set the permanent language in `config/boundly.php` via `BOUNDLY_LOCALE`.
+
+---
+
+## 🔑 Recommended Production Workflow
+
+```bash
+# 1. Preview schema changes
+php artisan core:migrate --dry-run
+
+# 2. Apply schema changes
+php artisan core:migrate
+
+# 3. Cache metadata for production performance
+php artisan core:cache
+
+# 4. Generate up-to-date API documentation
+php artisan core:docs
+```
 
 ---
 
