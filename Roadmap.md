@@ -1,6 +1,6 @@
 # 🚀 Roadmap: What's Next for BOUNDLY
 
-BOUNDLY is in **active development** (currently `v0.5.0-alpha`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
+BOUNDLY is in **active development** (currently `v0.5.0-alpha-final`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
 
 ---
 

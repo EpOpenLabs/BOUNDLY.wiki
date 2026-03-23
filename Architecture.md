@@ -17,7 +17,16 @@ The logic that would survive even if you change the framework:
 - `Entities/`: Classes decorated with `#[Entity]`.
 - `Events/`: Domain events for side effects.
 - `ValueObjects/`: Immutable data objects.
-- `Tests/`: Pure unit tests for your business rules.
+- `Tests/`: Pure unit tests for your business rules. (e.g., `UserApiTest.php` in `Domain/Users/Tests/`).
+
+---
+
+## 💎 Boilerplate Examples
+
+The repository includes a ready-to-use **User** boilerplate to demonstrate the full architectural flow:
+- **Domain**: A clean `User` entity with `Auditable` and `SoftDelete` traits.
+- **Application**: A `CreateUser` Action demonstrates delegating to the `DynamicRepository` using a `UserDTO`.
+- **Infrastructure**: Automations for DB synchronization are already active for these examples.
 
 ### 🏚️ `Infrastructure/` (Adapters)
 Where the technical heavy lifting - and the "basement" - live:
