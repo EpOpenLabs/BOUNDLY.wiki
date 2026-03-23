@@ -44,6 +44,21 @@ Marks the primary key of the entity. Generally used with `private int $id`.
 
 ---
 
+## 🔗 Relationship Attributes
+
+Define database associations directly on your properties. BOUNDLY manages the foreign keys and pivot tables automatically during `core:migrate`.
+
+| Attribute | SQL Implication on `core:migrate` |
+|-----------|-----------------------------------|
+| `#[BelongsTo(relatedEntity: User::class)]` | Auto-adds a `user_id` BIGINT component column. |
+| `#[HasMany(relatedEntity: Post::class)]` | No schema changes here (handled by inverse `BelongsTo`). |
+| `#[HasOne(relatedEntity: Profile::class)]` | No schema changes here (handled by inverse `BelongsTo`). |
+| `#[ManyToMany(relatedEntity: Role::class)]` | Auto-creates a pivot table (e.g., `role_user`) with proper keys if not present. |
+
+> 💡 **Tip**: When you use `#[BelongsTo]`, you don't need to manually declare a `#[Column]` for the foreign key. BOUNDLY handles the DDL logic.
+
+---
+
 ## 🏗️ Supported Column Types
 
 - `string` (VARCHAR)
@@ -56,9 +71,10 @@ Marks the primary key of the entity. Generally used with `private int $id`.
 
 ---
 
-## 🧪 Example
-
 ```php
+use Infrastructure\FrameworkCore\Attributes\{Entity, Id, Column};
+use Infrastructure\FrameworkCore\Attributes\{BelongsTo, ManyToMany};
+
 #[Entity(table: 'posts', resource: 'posts')]
 class Post extends AggregateRoot
 {
@@ -73,6 +89,12 @@ class Post extends AggregateRoot
 
     #[Column(type: 'boolean', default: false)]
     private bool $is_published;
+
+    #[BelongsTo(relatedEntity: User::class)]
+    private array $author;
+
+    #[ManyToMany(relatedEntity: Tag::class)]
+    private array $tags;
 }
 ```
 

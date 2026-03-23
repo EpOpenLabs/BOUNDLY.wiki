@@ -40,6 +40,7 @@ GET /api/users?or[name_like]=john&or[email_like]=john
 ## 📦 Eager Loading (`include`)
 
 Use `include` to fetch relationships defined in your entity. Supports **dot-notation for nested relations**.
+**N+1 Optimized**: BOUNDLY automatically collapses relationship queries into highly efficient `WHERE IN (...)` calls under the hood, regardless of how deep your nesting goes.
 
 ```bash
 # Single relation
@@ -107,6 +108,17 @@ On `POST`, `PUT`, and `PATCH` requests, BOUNDLY **automatically validates** the 
 - **Whitelist sanitization**: any field NOT declared in the entity is stripped silently.
 
 For `PATCH`, only the fields present in the request are validated (partial update mode).
+
+### 🔄 Automatic Relationship Syncing (Many-To-Many)
+If your entity defines a `#[ManyToMany]` relation (like `roles`), you can safely pass an array of IDs in your `POST` or `PUT` payloads. BOUNDLY will naturally extract the array, save the main entity, and perform an **automatic pivot table sync** for you.
+
+```json
+{
+  "name": "Luis",
+  "roles": [1, 2] 
+}
+// BOUNDLY handles the pivot table inserts/deletes transparently!
+```
 
 ---
 
