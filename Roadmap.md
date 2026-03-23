@@ -1,6 +1,6 @@
 # 🚀 Roadmap: What's Next for BOUNDLY
 
-BOUNDLY is in **active development** (currently `v0.5.0-alpha-final`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
+BOUNDLY is in **active development** (currently `v0.5.1-alpha`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
 
 ---
 
@@ -28,6 +28,7 @@ These features are **live** in the current codebase:
 | `BoundlyTestCase` | Enables magic SQLite `:memory:` migrations prior to each standard test |
 | `core:make:entity` | Scaffolds Pure DDD Entities with pre-filled attributes in `Domain/` |
 | PostgreSQL Parity | Abstract schema inspection and native `ILIKE` implementation |
+| Infrastructure Isolation | Deeply cleaned `LaravelEngine` (basement), removing legacy tests and redundancy |
 
 ---
 
