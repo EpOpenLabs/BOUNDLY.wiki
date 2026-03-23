@@ -86,6 +86,27 @@ php artisan core:docs
 # → Open storage/app/openapi.json in https://editor.swagger.io
 ```
 
+## 🏗️ `core:make:entity`
+
+Auto-generates a **Pure Domain Entity** pre-configured for BOUNDLY. This command enforces the correct DDD structure and eliminates boilerplate.
+
+### Parameters:
+- `{name}` — The singular name of the Entity (e.g., `Product`, `Invoice`).
+- `{--a|auditable}` — Automatically import and apply the `#[Auditable]` attribute.
+- `{--s|soft-delete}` — Automatically import and apply the `#[SoftDelete]` attribute.
+
+### What gets generated:
+- Automatically resolves the pluralized Domain directory (e.g., `Domain/Products/Entities/`).
+- Outputs a ready-to-use PHP Entity with `#[Entity]`, `#[Id]`, `#[Column]`, and the `AggregateRoot` trait.
+
+```bash
+# Generate a simple entity
+php artisan core:make:entity Invoice
+
+# Generate an entity with audit and soft-delete features
+php artisan core:make:entity Order --auditable --soft-delete
+```
+
 ---
 
 ## 🧪 `core:make:test`

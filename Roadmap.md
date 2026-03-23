@@ -1,10 +1,10 @@
 # 🚀 Roadmap: What's Next for BOUNDLY
 
-BOUNDLY is in **active development** (currently `v0.3.0-alpha`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
+BOUNDLY is in **active development** (currently `v0.5.0-alpha`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
 
 ---
 
-## ✅ Shipped in Current Version (v0.2.x - v0.3.x)
+## ✅ Shipped in Current Version (v0.2.x - v0.5.x)
 
 These features are **live** in the current codebase:
 
@@ -24,18 +24,18 @@ These features are **live** in the current codebase:
 | `core:migrate --dry-run` | Preview schema changes before applying |
 | Migration History | `boundly_migrations` table for idempotent, tracked runs |
 | `#[ManyToMany]` Support | Auto-creates pivot tables from attributes and auto-syncs payload arrays |
+| `core:make:test` | Auto-generates smart integration tests for Entities |
+| `BoundlyTestCase` | Enables magic SQLite `:memory:` migrations prior to each standard test |
+| `core:make:entity` | Scaffolds Pure DDD Entities with pre-filled attributes in `Domain/` |
+| PostgreSQL Parity | Abstract schema inspection and native `ILIKE` implementation |
 
 ---
 
 ## 📅 Planned Features
 
-### 🧪 v0.4.0 (Automated Testing)
-- **Entity Test Generator**: `core:make:test` generates PHPUnit base tests for each entity.
-- **Action Test Stubs**: Pre-built request/response assertions for custom Actions.
-
-### 🔗 v0.5.0 (Deep Relationships & Scaffolding)
-- **Scaffolding Generator**: `core:make:entity` dynamically builds Domain and Application layers.
+### 🔗 v0.6.0 (Polymorphic Relations & Deep Scaffolding)
 - **Polymorphic Relations**: `#[MorphTo]` / `#[MorphMany]` attribute support.
+- **Action Test Stubs**: Pre-built request/response assertions for custom Actions.
 
 ### 📜 v0.6.0 (Governance)
 - **`#[Policy]` Integration**: Automatic mapping of Domain policies to API authorization.
@@ -46,7 +46,6 @@ These features are **live** in the current codebase:
 - **Packagist Support**: `composer create-project epolabs/boundly`.
 - **Full Wiki & Documentation**.
 - **Performance Benchmarks** vs core Laravel.
-- **PostgreSQL / SQLite full feature parity**.
 
 ---
 
