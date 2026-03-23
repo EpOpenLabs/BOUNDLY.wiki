@@ -88,6 +88,27 @@ php artisan core:docs
 
 ---
 
+## 🧪 `core:make:test`
+
+Auto-generates **smart API test stubs** for your Domain Entities. 
+
+### Parameters:
+- `{resource?}` — (Optional) The specific entity resource or table to generate tests for. If omitted, it generates tests for **all** entities.
+
+### What gets generated:
+- Parses the entity's `#[Column]` types and limits to generate a valid mock payload (e.g., inserts a valid email if the column is named 'email', injects an integer if it's an integer column).
+- Creates a PHPUnit class inside `Domain/{YourDomain}/Tests/{Entity}ApiTest.php` to enforce DDD organization.
+
+```bash
+# Generate tests for all entities
+php artisan core:make:test
+
+# Generate tests only for users
+php artisan core:make:test users
+```
+
+---
+
 ## 🌍 Language Support
 
 | Flag | Language |

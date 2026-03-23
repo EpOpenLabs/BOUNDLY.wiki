@@ -20,6 +20,7 @@
 - [[Query-Engine]]: Filtering, eager loading, cursor pagination, and OR groups via URL.
 - [[Configuration]]: Customizing `boundly.php` (cache, auth guard, pagination limits).
 - [[Internationalization]]: Working with English and Spanish locales.
+- [[Automated-Testing]]: Generating test stubs with `core:make:test`.
 
 ---
 
