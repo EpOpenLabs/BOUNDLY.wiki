@@ -6,6 +6,9 @@ BOUNDLY is in **active development** (currently `v0.5.2-alpha`). Our goal is to 
 
 ## 🚢 Shipped Features
 - [x] **Polymorphic Relations** (MorphTo, MorphMany, MorphOne)
+- [x] **Deep Save** (Nested Creation)
+- [x] **Governance** (#[Policy] Integration)
+- [x] **Field-Level Permissions** (Role-based column access)
 - [x] **Morph Maps** (Alias support for class names)
 - [x] **Action Test Stubs** (Auto-generation for custom Actions)
 - [x] **Infrastructure Isolation** (Laravel Engine cleanup)
@@ -37,10 +40,9 @@ BOUNDLY is in **active development** (currently `v0.5.2-alpha`). Our goal is to 
 
 ### 🔗 v0.6.0 (Deep Scaffolding)
 - [ ] **Morph Maps Migration**: Command to update DB types if class names change.
-- [ ] **Nested Creation**: Support for creating relationships in a single POST (Deep Save).
 
 ### 📜 v0.6.0 (Governance)
-- **`#[Policy]` Integration**: Automatic mapping of Domain policies to API authorization.
+- [ ] **Audit Trail Dashboard**: UI to view `autitable` changes.
 - **Field-Level Permissions**: Restrict which columns are visible per role.
 - **Event Sourcing Hooks**: First-class support for Domain Events audit log.
 
