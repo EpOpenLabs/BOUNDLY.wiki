@@ -36,6 +36,9 @@
 ### 🔐 Security (v0.9.0)
 - [[Security-Attributes]]: Updated with IP Access Control, HMAC Signing, and Tier Throttling.
 
+### 🚀 Deployment
+- [[Production-Checklist]]: Pre-deployment checklist, deploy strategies, and monitoring hooks.
+
 ---
 
 ## 🤝 Community & Support
