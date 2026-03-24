@@ -31,6 +31,13 @@ The repository includes a ready-to-use **User** boilerplate to demonstrate the f
 ### 🏚️ `Infrastructure/` (Adapters)
 Where the technical heavy lifting - and the "basement" - live:
 - `FrameworkCore/`: The **BOUNDLY Engine** (Registries, CLI, Dynamic Repos).
+  - `Attributes/`: All framework attributes, organized by category:
+    - `Schema/`: Entity, Column, Id, PrimaryKey, ForeignKey, Index, UniqueConstraint
+    - `Relations/`: BelongsTo, HasMany, HasOne, ManyToMany, MorphMany, MorphOne, MorphTo
+    - `Behavior/`: Auditable, SoftDelete, TenantAware, Authorize, Policy, Timestampable, Blameable, Sluggable
+    - `UseCase/`: Action
+    - `Security/`: Hidden, Encrypted, Hashed
+    - `Validation/`: 40+ data validation attributes
 - `LaravelEngine/`: **The Basement**. Contains Laravel internally (config, storage, database, etc.) to keep your root clean.
 - `Providers/`: Framework wiring.
 

@@ -26,6 +26,8 @@ Your Action class must implement a **main entry point**. While BOUNDLY doesn't r
 
 ```php
 // Application/Users/Actions/CreateUserAction.php
+use Infrastructure\FrameworkCore\Attributes\UseCase\Action;
+
 #[Action(resource: 'users', method: 'POST')]
 class CreateUserAction
 {

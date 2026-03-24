@@ -12,15 +12,12 @@
 - [[CLI-Commands]]: Reference for `core:watch`, `core:migrate`, `core:cache`, and `core:docs`.
 
 ### 🧬 Core Concepts
-- [[Entity-Definition]]: Defining your domain entities with attributes.
+- [[Entity-Definition]]: Defining your domain entities with schema attributes.
+- [[Relations-Definition]]: All relationship types (BelongsTo, HasMany, ManyToMany, Polymorphic).
 - [[Action-Definition]]: Declaring API endpoints on your use cases.
-- [[Behavioral-Traits]]: Using `#[Auditable]`, `#[SoftDelete]`, `#[TenantAware]`, and `#[Authorize]`.
-
-### 🔎 Advanced Usage
-- [[Query-Engine]]: Filtering, eager loading, cursor pagination, and OR groups via URL.
-- [[Configuration]]: Customizing `boundly.php` (cache, auth guard, pagination limits).
-- [[Internationalization]]: Working with English and Spanish locales.
-- [[Automated-Testing]]: Generating test stubs with `core:make:test`.
+- [[Behavioral-Traits]]: Using `#[Auditable]`, `#[SoftDelete]`, `#[TenantAware]`, `#[Authorize]`, and more.
+- [[Security-Attributes]]: Using `#[Hidden]`, `#[Encrypted]`, and `#[Hashed]`.
+- [[Validation-Attributes]]: Comprehensive data validation with 40+ built-in validators.
 
 ---
 
