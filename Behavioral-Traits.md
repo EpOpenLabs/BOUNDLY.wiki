@@ -429,6 +429,79 @@ class Category extends AggregateRoot
 
 ---
 
+## ⚡ `#[RateLimit]`
+
+Protects API endpoints from abuse by limiting the number of requests per user/IP.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `maxAttempts` | `int` | `60` | Maximum requests allowed in the time window |
+| `decayMinutes` | `int` | `1` | Time window in minutes before attempts reset |
+| `prefix` | `string` | `null` | Custom rate limit key prefix |
+
+**Use Case:** Preventing API abuse, brute-force protection, ensuring fair usage.
+
+**Example:**
+```php
+// Global rate limit for all API requests (config/boundly.php)
+'rate_limit' => [
+    'enabled'       => true,
+    'max_attempts'  => 60,    // 60 requests
+    'decay_minutes' => 1,     // per minute
+],
+
+// Entity-specific rate limit
+#[Entity(table: 'auth', resource: 'auth')]
+#[RateLimit(maxAttempts: 5, decayMinutes: 1)]
+class Authentication extends AggregateRoot { ... }
+
+// Sensitive endpoint with stricter limits
+#[Entity(table: 'payments', resource: 'payments')]
+#[RateLimit(maxAttempts: 10, decayMinutes: 1)]
+class Payment extends AggregateRoot { ... }
+
+// Public read-heavy endpoint with higher limits
+#[Entity(table: 'products', resource: 'products')]
+#[RateLimit(maxAttempts: 120, decayMinutes: 1)]
+class Product extends AggregateRoot { ... }
+```
+
+**Behavior:**
+1. **Per-IP by default**: Limits requests from each IP address
+2. **Per-user when authenticated**: Uses user ID instead of IP
+3. **Per-resource**: Each entity can have different limits
+4. **Headers included**: Response includes rate limit headers
+
+**Response Headers:**
+```http
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 45
+```
+
+**When Exceeded (HTTP 429):**
+```json
+{
+  "status": "error",
+  "message": "Too many requests. Please slow down and try again later.",
+  "error": {
+    "max_attempts": 60,
+    "retry_after": 45
+  }
+}
+```
+
+**Environment Configuration:**
+```bash
+# Disable rate limiting
+BOUNDLY_RATE_LIMIT_ENABLED=false
+
+# Global defaults
+BOUNDLY_RATE_LIMIT_MAX_ATTEMPTS=60
+BOUNDLY_RATE_LIMIT_DECAY_MINUTES=1
+```
+
+---
+
 ## 📋 Combining Behavioral Attributes
 
 Create truly enterprise-level entities by combining multiple behavioral attributes:

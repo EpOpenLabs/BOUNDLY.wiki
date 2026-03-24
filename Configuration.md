@@ -88,6 +88,39 @@ BOUNDLY_MAX_PER_PAGE=200
 
 ---
 
+## ⚡ `rate_limit`
+Controls API rate limiting to prevent abuse and ensure fair usage.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `enabled` | `true` | Enable or disable rate limiting globally. |
+| `max_attempts` | `60` | Maximum requests allowed per time window. |
+| `decay_minutes` | `1` | Time window in minutes before attempts reset. |
+| `prefix` | `'api'` | Cache key prefix for rate limit counters. |
+
+```dotenv
+# Disable rate limiting (not recommended for production)
+BOUNDLY_RATE_LIMIT_ENABLED=false
+
+# Stricter limits for sensitive endpoints
+BOUNDLY_RATE_LIMIT_MAX_ATTEMPTS=30
+BOUNDLY_RATE_LIMIT_DECAY_MINUTES=1
+```
+
+### Per-Entity Rate Limiting
+
+You can also set rate limits directly on entities using the `#[RateLimit]` attribute:
+
+```php
+#[Entity(table: 'payments')]
+#[RateLimit(maxAttempts: 10, decayMinutes: 1)]
+class Payment extends AggregateRoot { ... }
+```
+
+See [[Behavioral-Traits#rate-limit|Rate Limiting]] for more details.
+
+---
+
 ## 🧱 Full Configuration Example
 
 ```php
@@ -110,6 +143,13 @@ return [
     'pagination' => [
         'default_per_page' => env('BOUNDLY_PER_PAGE', 15),
         'max_per_page'     => env('BOUNDLY_MAX_PER_PAGE', 100),
+    ],
+
+    'rate_limit' => [
+        'enabled'       => env('BOUNDLY_RATE_LIMIT_ENABLED', true),
+        'max_attempts'  => env('BOUNDLY_RATE_LIMIT_MAX_ATTEMPTS', 60),
+        'decay_minutes' => env('BOUNDLY_RATE_LIMIT_DECAY_MINUTES', 1),
+        'prefix'        => env('BOUNDLY_RATE_LIMIT_PREFIX', 'api'),
     ],
 ];
 ```

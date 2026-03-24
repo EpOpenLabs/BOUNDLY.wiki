@@ -37,6 +37,7 @@ BOUNDLY is in **active development** (currently `v0.7.0-alpha`). Our goal is to 
 - [x] `#[Hidden]`: Exclude properties from API responses
 - [x] `#[Encrypted]`: AES-256-CBC encryption at rest
 - [x] `#[Hashed]`: One-way hashing (bcrypt/Argon2)
+- [x] `#[RateLimit]`: API rate limiting with per-IP/user tracking
 
 ### Validation (40+ Attributes)
 - [x] **Type**: Email, Url, IpAddress, Uuid, Json, IsoDate, Timezone, ColorHex, Slug, MacAddress
@@ -79,11 +80,18 @@ BOUNDLY is in **active development** (currently `v0.7.0-alpha`). Our goal is to 
 - [x] **Complete Wiki Documentation**: All attributes documented with examples
 - [x] **Docblocks on all Attributes**: IDE autocomplete and inline documentation
 
+### Quality Assurance
+- [x] **PHPStan Level 5**: Static analysis with 0 errors
+- [x] **Unit Tests**: 40+ tests covering all core components
+- [x] **GitHub Actions CI**: Automated testing and analysis on every PR
+- [x] **Code Style**: Laravel Pint integration with pre-configured rules
+
 ---
 
 ## 📅 Planned Features
 
 ### 🔗 v0.8.0 (Integrations & Pure Adapters)
+- [x] **API Rate Limiting**: `#[RateLimit]` attribute with per-IP/user tracking
 - [ ] **Email Integration**: Pure `ShouldSendEmail` contract and transactional email adapter documentation
 - [ ] **Payment Gateways**: Stripe/PayPal SDK isolation (returning `PaymentSucceeded` Domain Events)
 - [ ] **Cloud Storage**: AWS S3/Cloudflare R2 adapter via `CloudStorageInterface` for clean uploads
