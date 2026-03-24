@@ -282,7 +282,7 @@ class User extends AggregateRoot
 
 ## 🛡️ Enterprise Security Features
 
-BOUNDLY v0.8.0 includes comprehensive security middleware and services:
+BOUNDLY v0.9.0 includes comprehensive security middleware and services:
 
 ### Security Middlewares
 
@@ -295,6 +295,9 @@ BOUNDLY v0.8.0 includes comprehensive security middleware and services:
 | `BruteForceProtectionMiddleware` | Login attempt throttling |
 | `InputSanitizationMiddleware` | XSS, SQLi, injection prevention |
 | `ApiKeyMiddleware` | API Key authentication |
+| `IpAccessMiddleware` | IP whitelist/blacklist enforcement |
+| `RequestSigningMiddleware` | HMAC request signature verification |
+| `TierThrottleMiddleware` | Tier-based rate limiting |
 
 ### Security Services
 
@@ -305,6 +308,9 @@ BOUNDLY v0.8.0 includes comprehensive security middleware and services:
 | `InputSanitizer` | Detects and sanitizes malicious input |
 | `OwnershipValidator` | BOLA/IDOR protection |
 | `SecureFileUploader` | Secure file upload handling |
+| `IpAccessControl` | IP whitelist/blacklist with CIDR support |
+| `RequestSigningService` | HMAC-SHA256 request signing |
+| `TierBasedThrottlingService` | Multi-tier rate limiting |
 
 ### Behavioral Security Attributes
 
@@ -323,6 +329,170 @@ BOUNDLY v0.8.0 includes comprehensive security middleware and services:
 - `security.brute_force.detected`, `security.brute_force.blocked`
 - `security.suspicious_input`
 - `security.apikey.created`, `security.apikey.revoked`
+- `security.cors.violation`
+- `security.request_size.exceeded`
+
+---
+
+## 🌐 IP Access Control
+
+BOUNDLY v0.9.0 includes IP-based access control with whitelist/blacklist support.
+
+### Configuration
+
+```php
+// config/boundly.php
+'ip_access' => [
+    'enabled' => true,
+    'default_action' => 'deny',  // or 'allow'
+    'whitelist' => [
+        '192.168.1.0/24',      // CIDR notation
+        '10.0.0.*',             // Wildcard notation
+        '172.16.0.1',          // Exact IP
+    ],
+    'blacklist' => [
+        '192.168.1.100',       // Block specific IP
+    ],
+    'cache_store' => 'file',
+],
+```
+
+### IpAccessControl Service
+
+```php
+$accessControl = app(IpAccessControl::class);
+
+// Check if IP is allowed
+if (!$accessControl->isAllowed($request->ip())) {
+    return response()->json(['error' => 'Access denied'], 403);
+}
+
+// Runtime management
+$accessControl->addToBlacklist('192.168.1.50');
+$accessControl->removeFromBlacklist('192.168.1.50');
+```
+
+### Supported Patterns
+
+| Pattern | Example | Description |
+|---------|---------|-------------|
+| Exact IP | `192.168.1.1` | Single IP address |
+| Wildcard | `192.168.1.*` | Any IP in range |
+| CIDR | `192.168.1.0/24` | Network subnet |
+
+---
+
+## 🔏 Request Signing (HMAC)
+
+Verify request authenticity with HMAC-SHA256 signatures.
+
+### Configuration
+
+```php
+// config/boundly.php
+'security' => [
+    'request_signing' => [
+        'enabled' => true,
+        'algorithm' => 'sha256',
+        'secret_key' => env('REQUEST_SIGNING_SECRET'),
+        'timestamp_tolerance' => 300,  // 5 minutes
+    ],
+],
+```
+
+### Client-Side Signing
+
+```php
+// Generate signature on client
+$timestamp = time();
+$payload = "{$method}\n{$path}\n{$timestamp}\n{$contentType}\n{$body}";
+$signature = hash_hmac('sha256', $payload, $secretKey);
+
+// Send request
+curl -X POST /api/users \
+  -H "X-Timestamp: {$timestamp}" \
+  -H "X-Signature: {$signature}" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "John"}'
+```
+
+### Server-Side Verification
+
+```php
+$signingService = app(RequestSigningService::class);
+
+// Verify incoming request
+if (!$signingService->verifySignature($request)) {
+    return response()->json(['error' => 'Invalid signature'], 401);
+}
+```
+
+---
+
+## 📊 Tier-Based Throttling
+
+Implement different rate limits per API tier (free/basic/pro/enterprise).
+
+### Configuration
+
+```php
+// config/boundly.php
+'security' => [
+    'tier_throttling' => [
+        'enabled' => true,
+        'cache_store' => 'file',
+        'tiers' => [
+            'free' => [
+                'requests_per_minute' => 60,
+                'requests_per_hour' => 1000,
+                'requests_per_day' => 10000,
+            ],
+            'basic' => [
+                'requests_per_minute' => 300,
+                'requests_per_hour' => 5000,
+                'requests_per_day' => 50000,
+            ],
+            'pro' => [
+                'requests_per_minute' => 1000,
+                'requests_per_hour' => 20000,
+                'requests_per_day' => 200000,
+            ],
+            'enterprise' => [
+                'requests_per_minute' => 5000,
+                'requests_per_hour' => 100000,
+                'requests_per_day' => 1000000,
+            ],
+        ],
+    ],
+],
+```
+
+### Usage
+
+```php
+$throttlingService = app(TierBasedThrottlingService::class);
+
+// Check tier limits
+$result = $throttlingService->checkLimit($request, 'pro');
+
+if (!$result['allowed']) {
+    return response()->json([
+        'error' => 'Rate limit exceeded',
+        'limit_type' => $result['limit_type'],
+        'retry_after' => $result['retry_after'] ?? 60,
+    ], 429);
+}
+
+// Get current usage
+$usage = $throttlingService->getUsage($request);
+```
+
+### Response Headers
+
+```
+X-RateLimit-Limit: 1000
+X-RateLimit-Remaining: 845
+```
 
 ---
 

@@ -151,8 +151,182 @@ return [
         'decay_minutes' => env('BOUNDLY_RATE_LIMIT_DECAY_MINUTES', 1),
         'prefix'        => env('BOUNDLY_RATE_LIMIT_PREFIX', 'api'),
     ],
+
+    // v0.9.0 Production Features
+    'health' => [
+        'enabled' => true,
+        'timeout' => 5,
+        'services' => [
+            'database' => true,
+            'cache' => true,
+            'queue' => true,
+            'storage' => true,
+        ],
+        'custom' => [],
+    ],
+
+    'logging' => [
+        'version' => '1.0.0',
+        'channel' => 'single',
+        'request_logger' => [
+            'enabled' => true,
+            'channel' => 'single',
+            'exclude_paths' => ['health', 'up'],
+        ],
+        'audit' => [
+            'enabled' => true,
+            'channel' => 'single',
+            'events' => ['created', 'updated', 'deleted', 'accessed'],
+        ],
+    ],
+
+    'database_timeouts' => [
+        'default' => 30,
+        'operations' => [
+            'select' => 30,
+            'insert' => 30,
+            'update' => 30,
+            'delete' => 30,
+            'bulk' => 60,
+            'migration' => 300,
+        ],
+    ],
+
+    'cache' => [
+        'response' => [
+            'enabled' => false,
+            'store' => 'file',
+            'ttl' => 60,
+            'exclude_paths' => ['api/health', 'api/*/health'],
+        ],
+    ],
+
+    'ip_access' => [
+        'enabled' => false,
+        'default_action' => 'deny',
+        'whitelist' => [],
+        'blacklist' => [],
+        'cache_store' => 'file',
+    ],
+
+    'security' => [
+        'request_signing' => [
+            'enabled' => false,
+            'algorithm' => 'sha256',
+            'secret_key' => env('REQUEST_SIGNING_SECRET', ''),
+            'timestamp_tolerance' => 300,
+        ],
+        'tier_throttling' => [
+            'enabled' => true,
+            'cache_store' => 'file',
+            'tiers' => [
+                'free' => ['requests_per_minute' => 60, 'requests_per_hour' => 1000, 'requests_per_day' => 10000],
+                'basic' => ['requests_per_minute' => 300, 'requests_per_hour' => 5000, 'requests_per_day' => 50000],
+                'pro' => ['requests_per_minute' => 1000, 'requests_per_hour' => 20000, 'requests_per_day' => 200000],
+                'enterprise' => ['requests_per_minute' => 5000, 'requests_per_hour' => 100000, 'requests_per_day' => 1000000],
+            ],
+        ],
+    ],
 ];
 ```
+
+---
+
+## 🏥 Health Checks (v0.9.0)
+
+Configure health check behavior for monitoring and orchestration.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `enabled` | `true` | Enable/disable health checks |
+| `timeout` | `5` | Timeout in seconds per check |
+| `services.database` | `true` | Check database connectivity |
+| `services.cache` | `true` | Check cache connectivity |
+| `services.queue` | `true` | Check queue worker connectivity |
+| `services.storage` | `true` | Check storage connectivity |
+
+---
+
+## 📝 Logging (v0.9.0)
+
+Configure structured logging and audit trail.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `logging.version` | `'1.0.0'` | Log format version |
+| `logging.channel` | `'single'` | Log channel |
+| `logging.request_logger.enabled` | `true` | Log HTTP requests |
+| `logging.audit.enabled` | `true` | Enable audit logging |
+| `logging.audit.events` | `['created', 'updated', 'deleted', 'accessed']` | Audited events |
+
+---
+
+## ⏱️ Database Timeouts (v0.9.0)
+
+Configure query timeouts per operation type.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `database_timeouts.default` | `30` | Default timeout in seconds |
+| `database_timeouts.operations.select` | `30` | SELECT query timeout |
+| `database_timeouts.operations.insert` | `30` | INSERT query timeout |
+| `database_timeouts.operations.update` | `30` | UPDATE query timeout |
+| `database_timeouts.operations.delete` | `30` | DELETE query timeout |
+| `database_timeouts.operations.bulk` | `60` | Bulk operations timeout |
+| `database_timeouts.operations.migration` | `300` | Migration timeout |
+
+---
+
+## 🚀 Response Cache (v0.9.0)
+
+Configure API response caching for improved performance.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `cache.response.enabled` | `false` | Enable response caching |
+| `cache.response.store` | `'file'` | Cache store driver |
+| `cache.response.ttl` | `60` | Cache TTL in minutes |
+| `cache.response.exclude_paths` | `['api/health', ...]` | Paths to exclude |
+
+---
+
+## 🌐 IP Access Control (v0.9.0)
+
+Configure IP-based access restrictions.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `ip_access.enabled` | `false` | Enable IP restrictions |
+| `ip_access.default_action` | `'deny'` | Default action when no match |
+| `ip_access.whitelist` | `[]` | Allowed IPs (supports CIDR/wildcard) |
+| `ip_access.blacklist` | `[]` | Blocked IPs |
+
+---
+
+## 🔏 Request Signing (v0.9.0)
+
+Configure HMAC request signature verification.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `security.request_signing.enabled` | `false` | Enable signature verification |
+| `security.request_signing.algorithm` | `'sha256'` | Hash algorithm |
+| `security.request_signing.secret_key` | env | Signing secret |
+| `security.request_signing.timestamp_tolerance` | `300` | Timestamp window in seconds |
+
+---
+
+## 📊 Tier Throttling (v0.9.0)
+
+Configure multi-tier rate limiting.
+
+| Key | Description |
+|-----|-------------|
+| `security.tier_throttling.enabled` | Enable tier-based limits |
+| `security.tier_throttling.tiers.free` | Free tier limits |
+| `security.tier_throttling.tiers.basic` | Basic tier limits |
+| `security.tier_throttling.tiers.pro` | Pro tier limits |
+| `security.tier_throttling.tiers.enterprise` | Enterprise tier limits |
 
 ---
 

@@ -27,12 +27,31 @@
 - [[Validation-Attributes]]: Comprehensive data validation with 40+ built-in validators.
 - [[Configuration]]: All configuration options explained.
 
+### 🏭 Production Features (v0.9.0)
+- [[Health-Checks]]: Monitor service health with `/health`, `/health/liveness`, `/health/readiness`.
+- [[Logging]]: Structured logging with request correlation IDs and audit trails.
+- [[Cache]]: Response caching with automatic invalidation.
+- [[Exception-Handling]]: Standardized API responses and error codes.
+
+### 🔐 Security (v0.9.0)
+- [[Security-Attributes]]: Updated with IP Access Control, HMAC Signing, and Tier Throttling.
+
 ---
 
 ## 🤝 Community & Support
 - [[Contributing]]: How to help grow the project.
 - [[Roadmap]]: What's coming next for BOUNDLY.
 - [GitHub Repository](https://github.com/EpOpenLabs/BOUNDLY)
+
+---
+
+## 📊 Current Version
+
+**BOUNDLY v0.9.0** - Production Readiness & Advanced Security
+
+- 218+ passing tests
+- PHPStan Level 5 with 0 errors
+- Complete security suite with HMAC, IP controls, and tier throttling
 
 ---
 

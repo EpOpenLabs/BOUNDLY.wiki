@@ -576,6 +576,46 @@ if (!$validator->canAccess($user, $document)) {
 
 ---
 
+## 🔄 `#[Transactional]`
+
+Ensures that all database operations for an entity are wrapped in a transaction.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `tries` | `int` | `1` | Number of retry attempts |
+| `timeout` | `int` | `60` | Transaction timeout in seconds |
+| `nested` | `bool` | `false` | Allow nested transactions |
+
+**Use Case:** Ensuring data consistency across multiple operations.
+
+**Example:**
+```php
+use Infrastructure\FrameworkCore\Attributes\Schema\{Entity, Column, Id};
+use Infrastructure\FrameworkCore\Attributes\Behavior\Transactional;
+
+#[Entity(table: 'orders', resource: 'orders')]
+#[Transactional(tries: 3, timeout: 30)]
+class Order extends AggregateRoot
+{
+    #[Id]
+    private int $id;
+
+    #[Column(type: 'string', length: 50)]
+    private string $orderNumber;
+
+    #[Column(type: 'decimal(10,2)')]
+    private string $total;
+}
+```
+
+**Behavior:**
+1. All `INSERT`, `UPDATE`, and `DELETE` operations are wrapped in a transaction
+2. If any operation fails, all changes are rolled back
+3. Supports configurable retry attempts for transient failures
+4. Nested transactions can be disabled for performance
+
+---
+
 ## 📋 Combining Behavioral Attributes
 
 Create truly enterprise-level entities by combining multiple behavioral attributes:
