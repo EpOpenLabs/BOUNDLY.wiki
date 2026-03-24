@@ -1,20 +1,29 @@
 # 🚀 Installation Guide
 
-BOUNDLY is designed for **modern PHP development**. For now, it is available as a skeletal project for your domain-led APIs.
+BOUNDLY is designed for **modern PHP development**. Install via Composer or clone the repository.
 
 ---
 
 ## 🛠️ Requirements
 
-- **PHP 8.2+**
+- **PHP 8.3+**
 - **Composer** (The dependency manager)
-- **Laravel 10+** (As the underlying engine, hidden in Infrastructure)
-- **Git** (For cloning the skeleton)
+- **Laravel 13+** (As the underlying engine, hidden in Infrastructure)
+- **Git** (For cloning, optional)
 - **A Database** (MySQL, PostgreSQL, or SQLite)
 
 ---
 
-## 🔥 Quick Start (Local Setup)
+## 📦 Option 1: Composer (Recommended)
+
+```bash
+composer create-project epolabs/boundly my-project
+cd my-project
+```
+
+---
+
+## 🔥 Option 2: Git Clone
 
 ### 1. Clone the project
 ```bash
@@ -27,14 +36,18 @@ cd my-project
 composer install
 ```
 
-### 3. Setup environment
+---
+
+## ⚙️ Setup
+
+### 1. Environment
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-### 4. Database configuration
-Open your `.env` and set your connection.
+### 2. Database configuration
+Edit `.env`:
 ```dotenv
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -43,10 +56,11 @@ DB_USERNAME=root
 DB_PASSWORD=secret
 ```
 
-### 5. Start the engine
+### 3. Start development
 ```bash
 php artisan core:watch
 ```
+
 *Wait for the scan to finish and your API will be live!* ✨
 
 ---
