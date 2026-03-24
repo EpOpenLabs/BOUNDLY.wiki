@@ -1,6 +1,8 @@
 # 🪄 Welcome to the BOUNDLY Wiki
 
-**BOUNDLY** is a high-performance PHP framework inspired by **Domain-Driven Design (DDD)** and **Convention-over-Configuration**. It eliminates boilerplate code by using PHP 8+ **Attributes** as the single source of truth for your infrastructure.
+**BOUNDLY** is a high-performance PHP framework based on **Metadata-Driven Architecture** and **Convention-over-Configuration**. It eliminates boilerplate code by using PHP 8+ **Attributes** as the single source of truth for your infrastructure.
+
+> *Define your Domain. BOUNDLY handles the rest.*
 
 ---
 

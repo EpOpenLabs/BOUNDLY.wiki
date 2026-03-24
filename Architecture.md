@@ -1,6 +1,6 @@
-# 🏛️ Architecture: Pure DDD
+# 🏛️ Architecture: Separation of Concerns
 
-In BOUNDLY, the framework is an **implementation detail**. The architecture follows the **Clean/Hexagonal/DDD** patterns, where the business domain is the core.
+In BOUNDLY, the framework is an **implementation detail**. The architecture follows **Clean Architecture** principles, where your business domain is the core and the infrastructure is an adapter layer.
 
 ---
 
