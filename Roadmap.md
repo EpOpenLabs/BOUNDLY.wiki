@@ -117,7 +117,19 @@ BOUNDLY is in **active development** (currently `v0.8.0`). Our goal is to make i
 - [ ] **Background Jobs Engine**: Heavy-duty Queues and Cron orchestration from Domain Actions
 - [ ] **OAuth / SSO (Socialite)**: External authentication cleanly coupled with the BOUNDLY user creation engine
 
-### 📜 v0.9.0 (Advanced Features)
+### 📜 v0.9.0 (Production Readiness)
+- [ ] **Exception Handler**: Custom API exception handling with standardized responses
+- [ ] **API Response Format**: Opt-in unified JSON response format with success/error structure
+- [ ] **Transactional Attribute**: `#[Transactional]` for atomic database operations
+- [ ] **Health Checks**: Auto-discovery with custom check interface for DB, cache, queue, storage
+- [ ] **Structured Logging**: Configurable JSON logging with correlation IDs, slow queries, audit trail
+- [ ] **Database Timeouts**: Connection, read, and write timeout configuration (3s/10s/10s)
+- [ ] **Response Cache**: Automatic invalidation on entity changes with manual override
+- [ ] **IP Whitelist/Blacklist**: `#[IpRestriction]` attribute and middleware
+- [ ] **Request Signing**: HMAC-based request signature verification
+- [ ] **Tier-based Throttling**: Different rate limits per API tier (free/basic/pro/enterprise)
+
+### 📜 v0.9.5 (Advanced Features)
 - [ ] **Event Sourcing Hooks**: First-class support for Domain Events configuration and audit log
 - [ ] **Audit Trail Dashboard**: UI to view `auditable` changes
 - [ ] **Custom Validation Rules**: `#[Column(rules: "min:10|unique:users,email")]` support
