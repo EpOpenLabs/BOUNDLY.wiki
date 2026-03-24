@@ -280,4 +280,50 @@ class User extends AggregateRoot
 
 ---
 
+## 🛡️ Enterprise Security Features
+
+BOUNDLY v0.8.0 includes comprehensive security middleware and services:
+
+### Security Middlewares
+
+| Middleware | Purpose |
+|-----------|---------|
+| `SecurityHeadersMiddleware` | X-Frame-Options, HSTS, CSP, X-XSS-Protection |
+| `CorsMiddleware` | Cross-Origin Resource Sharing |
+| `RequestSizeLimitMiddleware` | Protects against large payload attacks |
+| `RateLimitMiddleware` | Per-IP/user rate limiting |
+| `BruteForceProtectionMiddleware` | Login attempt throttling |
+| `InputSanitizationMiddleware` | XSS, SQLi, injection prevention |
+| `ApiKeyMiddleware` | API Key authentication |
+
+### Security Services
+
+| Service | Purpose |
+|---------|---------|
+| `SecurityLogger` | Comprehensive audit logging with 16+ event types |
+| `BruteForceProtectionService` | Tracks failed attempts, manages lockouts |
+| `InputSanitizer` | Detects and sanitizes malicious input |
+| `OwnershipValidator` | BOLA/IDOR protection |
+| `SecureFileUploader` | Secure file upload handling |
+
+### Behavioral Security Attributes
+
+| Attribute | Purpose |
+|-----------|---------|
+| `#[ApiKey]` | Declare API Key authentication requirements |
+| `#[ThrottleLogin]` | Configure login throttling per endpoint |
+| `#[Ownership]` | Define object-level authorization rules |
+
+### Security Events (logged by SecurityLogger)
+
+- `auth.login.success` / `auth.login.failed`
+- `auth.logout`, `auth.token.expired`, `auth.token.invalid`
+- `security.rate_limit.exceeded`
+- `security.unauthorized`, `security.forbidden`
+- `security.brute_force.detected`, `security.brute_force.blocked`
+- `security.suspicious_input`
+- `security.apikey.created`, `security.apikey.revoked`
+
+---
+
 **Next Step:** [[Behavioral-Traits]] 🛡️

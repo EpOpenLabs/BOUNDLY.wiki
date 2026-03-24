@@ -502,6 +502,80 @@ BOUNDLY_RATE_LIMIT_DECAY_MINUTES=1
 
 ---
 
+## 🔒 `#[ThrottleLogin]`
+
+Configures login attempt throttling to protect against brute force attacks.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `maxAttempts` | `int` | `5` | Maximum failed attempts before lockout |
+| `decayMinutes` | `int` | `15` | Minutes before attempts reset |
+| `trackBy` | `string` | `'email'` | Field to track (email, username) |
+| `lockoutEnabled` | `bool` | `true` | Enable progressive lockout |
+| `lockoutMultiplier` | `int` | `2` | Lockout duration multiplier |
+| `maxLockouts` | `int` | `3` | Maximum lockout count |
+
+**Use Case:** Login endpoints, authentication endpoints that need brute force protection.
+
+**Example:**
+```php
+use Infrastructure\FrameworkCore\Attributes\Behavior\ThrottleLogin;
+
+#[Entity(table: 'users', resource: 'users')]
+class User extends AggregateRoot
+{
+    #[ThrottleLogin(maxAttempts: 3, decayMinutes: 10)]
+    public function login(): void
+    {
+        // Login logic
+    }
+}
+```
+
+---
+
+## 🔐 `#[Ownership]`
+
+Defines object-level authorization rules to prevent BOLA/IDOR attacks.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `ownerField` | `string` | `'user_id'` | Property containing the owner ID |
+| `allowAdminBypass` | `bool` | `true` | Allow admin users to bypass |
+| `resourceField` | `string` | `null` | Custom resource identifier |
+
+**Use Case:** Ensuring users can only access their own resources.
+
+**Example:**
+```php
+use Infrastructure\FrameworkCore\Attributes\Behavior\Ownership;
+
+#[Entity(table: 'documents', resource: 'documents')]
+#[Ownership(ownerField: 'owner_id', allowAdminBypass: true)]
+class Document extends AggregateRoot
+{
+    #[Id]
+    private int $id;
+
+    #[Column(type: 'string', length: 255)]
+    private string $title;
+
+    #[Column(type: 'integer')]
+    private int $ownerId;
+}
+```
+
+**OwnershipValidator Usage:**
+```php
+$validator = app(OwnershipValidator::class);
+
+if (!$validator->canAccess($user, $document)) {
+    throw new AuthorizationException('Access denied');
+}
+```
+
+---
+
 ## 📋 Combining Behavioral Attributes
 
 Create truly enterprise-level entities by combining multiple behavioral attributes:

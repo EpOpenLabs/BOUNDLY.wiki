@@ -1,6 +1,6 @@
 # 🚀 Roadmap: What's Next for BOUNDLY
 
-BOUNDLY is in **active development** (currently `v0.7.0-alpha`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
+BOUNDLY is in **active development** (currently `v0.8.0`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
 
 ---
 
@@ -33,11 +33,23 @@ BOUNDLY is in **active development** (currently `v0.7.0-alpha`). Our goal is to 
 - [x] `#[Policy]`: Laravel Policy integration for fine-grained authorization
 - [x] **Field-Level Permissions**: Restrict column visibility and editability by role
 
-### Security
+### Security (Enterprise-Grade)
 - [x] `#[Hidden]`: Exclude properties from API responses
 - [x] `#[Encrypted]`: AES-256-CBC encryption at rest
 - [x] `#[Hashed]`: One-way hashing (bcrypt/Argon2)
 - [x] `#[RateLimit]`: API rate limiting with per-IP/user tracking
+- [x] **Security Headers Middleware**: X-Frame-Options, X-Content-Type-Options, HSTS, CSP
+- [x] **CORS Middleware**: Configurable cross-origin resource sharing
+- [x] **Request Size Limit**: Protection against large payload attacks
+- [x] **Security Logging**: Comprehensive audit trail with 16+ event types
+- [x] **Brute Force Protection**: Automatic lockout with progressive delays
+- [x] **Input Sanitization**: XSS, SQLi, and PHP injection detection
+- [x] `#[ApiKey]`: API Key authentication with scopes
+- [x] `#[ThrottleLogin]`: Login attempt throttling attribute
+- [x] `#[Ownership]`: Object-level authorization (BOLA/IDOR protection)
+- [x] `#[SecureUpload]`: Secure file upload with validation
+- [x] `#[JsonSchema]`: JSON Schema validation
+- [x] **Authentication Contracts**: Flexible integration with Sanctum, JWT, OAuth
 
 ### Validation (40+ Attributes)
 - [x] **Type**: Email, Url, IpAddress, Uuid, Json, IsoDate, Timezone, ColorHex, Slug, MacAddress
@@ -82,7 +94,7 @@ BOUNDLY is in **active development** (currently `v0.7.0-alpha`). Our goal is to 
 
 ### Quality Assurance
 - [x] **PHPStan Level 5**: Static analysis with 0 errors
-- [x] **Unit Tests**: 40+ tests covering all core components
+- [x] **Unit Tests**: 142+ tests covering all core components
 - [x] **GitHub Actions CI**: Automated testing and analysis on every PR
 - [x] **Code Style**: Laravel Pint integration with pre-configured rules
 
@@ -90,8 +102,15 @@ BOUNDLY is in **active development** (currently `v0.7.0-alpha`). Our goal is to 
 
 ## 📅 Planned Features
 
-### 🔗 v0.8.0 (Integrations & Pure Adapters)
+### 🔗 v0.8.0 (Integrations & Pure Adapters) ✅
 - [x] **API Rate Limiting**: `#[RateLimit]` attribute with per-IP/user tracking
+- [x] **Security Logging**: SecurityLogger service with 16+ event types
+- [x] **Brute Force Protection**: BruteForceProtectionService with lockout
+- [x] **Input Sanitization**: XSS, SQLi, PHP injection detection
+- [x] **API Key Authentication**: `#[ApiKey]` with scopes support
+- [x] **Object-Level Authorization**: `#[Ownership]` BOLA/IDOR protection
+- [x] **File Upload Security**: `#[SecureUpload]` with validation
+- [x] **Authentication Contracts**: Sanctum, JWT, OAuth integration adapters
 - [ ] **Email Integration**: Pure `ShouldSendEmail` contract and transactional email adapter documentation
 - [ ] **Payment Gateways**: Stripe/PayPal SDK isolation (returning `PaymentSucceeded` Domain Events)
 - [ ] **Cloud Storage**: AWS S3/Cloudflare R2 adapter via `CloudStorageInterface` for clean uploads
