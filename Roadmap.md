@@ -1,6 +1,6 @@
 # 🚀 Roadmap: What's Next for BOUNDLY
 
-BOUNDLY is in **active development** (currently `v0.9.0`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
+BOUNDLY is in **active development** (currently `v0.9.1`). Our goal is to make it the most complete and efficient DDD framework for the PHP ecosystem.
 
 ---
 
@@ -116,6 +116,13 @@ BOUNDLY is in **active development** (currently `v0.9.0`). Our goal is to make i
 - [ ] **Cloud Storage**: AWS S3/Cloudflare R2 adapter via `CloudStorageInterface` for clean uploads
 - [ ] **Background Jobs Engine**: Heavy-duty Queues and Cron orchestration from Domain Actions
 - [ ] **OAuth / SSO (Socialite)**: External authentication cleanly coupled with the BOUNDLY user creation engine
+
+### 📜 v0.9.1 (Bug Fixes & Improvements) ✅
+- [x] **Audit Column Detection**: Improved `core:migrate` to check if audit columns are already defined in config before auto-adding
+- [x] **Foreign Key Detection**: Fixed FK column detection to respect user-defined columns in config
+- [x] **BigInt Support**: Added `bigint` and `bigintunsigned` type mapping in migration engine
+- [x] **Error Code Fix**: Fixed `GenericApiController` to handle non-integer error codes properly
+- [x] **Route Exclusions**: Excluded `auth` and `health` from generic route patterns to prevent conflicts
 
 ### 📜 v0.9.0 (Production Readiness) ✅
 - [x] **Exception Handler**: Custom API exception handling with standardized responses
