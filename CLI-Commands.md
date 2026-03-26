@@ -36,6 +36,15 @@ The safe schema evolution engine. Scans your entities and translates attributes 
 2. **History Tracking** — Records every applied change in the `boundly_migrations` table.
 3. **Non-Destructive** — Never drops columns or tables automatically. Human approval required for destructive ops.
 4. **Smart Evolution** — Adds new columns, audit fields, soft-delete columns, and FK columns as needed.
+5. **Column Type Mapping** — Automatically maps `bigint` to Laravel's `bigInteger` for proper Blueprint support.
+6. **Audit Column Handling** — When using `#[Column]` for `created_by` or `updated_by`, the framework skips auto-adding them via `#[Auditable]` to prevent duplicates.
+
+### Column Type Mapping
+The framework automatically maps column type aliases to Laravel Blueprint methods:
+| Attribute Type | Laravel Method |
+|---------------|----------------|
+| `bigint` | `bigInteger()` |
+| `bigintunsigned` | `bigInteger()` |
 
 ```bash
 # Preview changes without applying them

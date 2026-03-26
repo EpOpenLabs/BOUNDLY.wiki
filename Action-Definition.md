@@ -206,6 +206,66 @@ public function execute(Request $request): array
 
 ---
 
+## 🛤️ Route Pattern Guidelines
+
+BOUNDLY routes follow the pattern `api/{resource}/{id?}` where:
+- `{resource}` must be a simple alphanumeric name (letters and hyphens only)
+- `{id?}` is optional and can be extracted from the route
+
+### Recommended Patterns
+
+| Pattern | Example | Description |
+|---------|---------|-------------|
+| `resource` | `posts` | Resource for CRUD operations |
+| `resource` + body | `posts/like` | Resource with ID passed in request body |
+| `resource` + body | `users/follow` | Resource with ID passed in request body |
+
+### Not Recommended (Won't Work)
+- ❌ `posts/{id}` - The framework doesn't support path parameters in resource
+- ❌ `posts/{id}/like` - Complex patterns are not supported
+
+### Handling IDs in Actions
+
+For actions that need a specific resource ID, pass it in the request body:
+
+```php
+// Instead of #[Action(resource: 'posts/{id}/like', method: 'POST')]
+#[Action(resource: 'posts/like', method: 'POST')]
+class ToggleLikePost
+{
+    public function execute(Request $request): array
+    {
+        // Get ID from request body
+        $postId = $request->input('post_id');
+        
+        // Your logic here
+        return ['liked' => true];
+    }
+}
+```
+
+### Authentication in Actions
+
+For authenticated endpoints, use the Auth facade directly (not `$request->user()`):
+
+```php
+use Illuminate\Support\Facades\Auth;
+
+public function execute(Request $request): array
+{
+    $user = Auth::guard('sanctum')->user();
+    
+    if (!$user) {
+        throw new ApiException('Unauthorized', ErrorCode::UNAUTHORIZED, 401);
+    }
+    
+    // Your logic here
+    return ['user_id' => $user->id];
+}
+```
+
+---
+
 ## 🔗 Related Topics
 
 - [[DTOs|Data Transfer Objects]] - How to use DTOs with Actions

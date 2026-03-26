@@ -52,7 +52,7 @@ Defines a database column with its properties.
 | `string` | `VARCHAR` | Variable length |
 | `text` | `TEXT` | Unlimited text |
 | `integer` | `INT` | Whole numbers |
-| `bigint` | `BIGINT` | Large integers |
+| `bigint` | `BIGINT` | Large integers (auto-mapped to Laravel's `bigInteger`) |
 | `boolean` | `TINYINT(1)` | 0 or 1 |
 | `decimal(p,s)` | `DECIMAL` | Precise numbers (e.g., `'decimal(10,2)'`) |
 | `date` | `DATE` | YYYY-MM-DD |
@@ -60,6 +60,8 @@ Defines a database column with its properties.
 | `timestamp` | `TIMESTAMP` | Unix timestamp |
 | `json` | `JSON` | JSON data |
 | `uuid` | `CHAR(36)` | UUID string |
+
+> **Note:** When using `#[Column]` attributes, if you also use `#[Auditable]`, ensure you don't duplicate `created_by` or `updated_by` columns. The framework will auto-add these audit columns only if they are not already defined as `#[Column]` attributes.
 
 **Example:**
 ```php
